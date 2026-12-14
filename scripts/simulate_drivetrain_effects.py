@@ -104,7 +104,8 @@ def run(args):
           **{f"pen_tip_{axis}_mm":tip[k]*1000 for k,axis in enumerate("xyz")},
           "ideal_pen_x_mm":ideal_xy[0]*1000,"ideal_pen_y_mm":ideal_xy[1]*1000,
           "pen_tip_xy_error_mm":tip_error,
-          **{f"injected_missed_steps_q{j+1}":None for j in range(3)}})
+          **{f"injected_missed_steps_q{j+1}":lost_this_move[j] for j in range(3)},
+          **{f"commanded_motor_steps_q{j+1}":commanded_this_move[j] for j in range(3)}})
         # Store exact injected missed-step count as cumulative commanded-vs-delivered count.
         for j in range(3):
             rows[-1][f"delivered_motor_steps_q{j+1}"]=motor_steps[j]
@@ -130,6 +131,8 @@ def run(args):
         "steps_per_revolution_assumed":4096,"random_seed":args.seed,
         "settle_seconds_per_target":args.settle_seconds},
       "simulated_output_backlash_hysteresis_deg":backlash,
+      "injected_missed_motor_steps_total":{f"joint{j+1}":sum(r[f"injected_missed_steps_q{j+1}"] for r in rows) for j in range(3)},
+      "commanded_motor_steps_total":{f"joint{j+1}":sum(r[f"commanded_motor_steps_q{j+1}"] for r in rows) for j in range(3)},
       "joint_tracking_error_deg":{f"joint{j+1}":summary([r[f"joint{j+1}_error_deg"] for r in rows]) for j in range(3)},
       "simulated_pen_tip_xy_error_mm":summary([r["pen_tip_xy_error_mm"] for r in rows]),
       "repeatability_by_target_joint_deg":{
