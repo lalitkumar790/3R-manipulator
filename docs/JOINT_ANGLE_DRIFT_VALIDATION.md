@@ -33,6 +33,14 @@ y = 120 sin(q1) + 100 sin(q1+q2) + 60 sin(q1+q2+q3)
 - Both main-branch descriptions currently use 120/100/60 mm planar geometry and 55/69/83 mm joint heights.
 - The other repository's review flags a 57.5 mm pen offset in a Phase C/D model versus 60 mm in shared URDF/kinematics, plus inconsistent joint limits across software views. Resolve these before paper comparisons.
 
+
+### Important model-to-hardware differences
+
+- The native MuJoCo scene in this repository includes a 12 mm prismatic pen-lift joint. The Arduino firmware has PEN_LIFT_INSTALLED=false, so the real mechanism currently has no working pen lift. Keep that DOF disabled in any hardware-comparable simulation.
+- The step conversion assumes 4096 half-steps per output revolution. Some 28BYJ-48 geartrains are closer to 4076. If a particular motor is actually 4076 but firmware remains configured for 4096, the idealized scale mismatch is about 0.442 deg at a 90 deg command, 0.883 deg at 180 deg, and 1.766 deg per full revolution. This is a conditional calculation, not a measured error; each motor must be calibrated independently.
+- Firmware software guard is +/-150 deg, while the URDF and analytical script allow +/-180 deg. The other repository's kinematics configuration uses approximately +/-170 / +/-140 / +/-170 deg, and its repo review notes additional browser limits. Use measured mechanical limits as the final authority; do not mix these limit sets in one result.
+- The 57.5 mm vs 60 mm tool-offset discrepancy in the other repository changes the modeled tool point by 2.5 mm along link 3 for an identical joint pose. The corresponding joint-angle difference for a fixed XY target depends on target pose and IK branch; it cannot be stated as one constant angle.
+
 ## CSV experiment format
 
 Copy data/hardware_drift_template.csv. Required columns: ideal_q1_deg..ideal_q3_deg and measured_q1_deg..measured_q3_deg. Optional: time_s and mujoco_q1_deg..mujoco_q3_deg.
