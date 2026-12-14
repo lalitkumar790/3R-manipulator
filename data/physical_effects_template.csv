@@ -1,0 +1,1 @@
+time_s,target_id,approach_dir,ideal_q1_deg,ideal_q2_deg,ideal_q3_deg,measured_q1_deg,measured_q2_deg,measured_q3_deg,commanded_steps_q1,commanded_steps_q2,commanded_steps_q3,motor_encoder_q1_deg,motor_encoder_q2_deg,motor_encoder_q3_deg,measured_pen_x_mm,measured_pen_y_mm
