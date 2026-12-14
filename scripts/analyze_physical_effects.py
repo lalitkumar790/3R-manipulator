@@ -62,7 +62,7 @@ def analyze(path, outdir, steps_per_rev):
                 first_cmd=next((num(rr,f"commanded_steps_q{j}") for rr in rows
                                 if num(rr,f"commanded_steps_q{j}") is not None),None)
                 expected=(cmd-first_cmd)*360.0/steps_per_rev[k]
-                observed=wrap(enc-first)
+                observed=enc-first  # preserve multi-turn encoder travel; do not wrap rotations
                 d["motor_step_error"][f"joint{j}"]=(expected-observed)*steps_per_rev[k]/360.0
         enriched.append(d)
 
