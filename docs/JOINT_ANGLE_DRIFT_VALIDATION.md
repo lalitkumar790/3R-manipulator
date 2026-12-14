@@ -70,3 +70,8 @@ Cannot currently claim physical backlash, missed steps, motor slip, repeatabilit
 7. Report joint bias, MAE, RMSE, maximum absolute error, repeatability standard deviation and FK-propagated tip error, including instrument uncertainty and sample count.
 
 No physical measurements are included in this branch; the analysis intentionally does not manufacture hardware drift numbers.
+
+
+## Extended physical-effect metrics
+
+For measured backlash, motor-side missed-step equivalents, stationary mechanical drift, repeatability, and independently observed pen-tip XY error, use the dedicated [physical characterization protocol](PHYSICAL_ERROR_CHARACTERIZATION.md), measurement template (`data/physical_effects_template.csv`), and `scripts/analyze_physical_effects.py`. These metrics are only populated when the corresponding independent observations are supplied.
