@@ -78,6 +78,7 @@ def run(shape="rectangle", samples=120, duration_scale=1.0, seed=42, output=Path
     backlash_state=np.zeros(3)
     missed_cumulative=np.zeros(3,dtype=int)
     last_direction=np.zeros(3)
+    repeatability_offsets=np.zeros(3)
     # Warm start at first target with pen raised; then lower onto the writing plane.
     for j,aid in enumerate(actuator_ids): data.ctrl[aid]=targets[0][j]
     data.ctrl[pen_act]=0.012
@@ -87,6 +88,7 @@ def run(shape="rectangle", samples=120, duration_scale=1.0, seed=42, output=Path
     for index,target in enumerate(targets):
         target=np.asarray(target)
         delta=target-previous
+        repeatability_offsets=np.radians([rng.gauss(0.0, NOISE_SIGMA_DEG[j]) for j in range(3)])
         direction=np.sign(delta)
         for j in range(3):
             if direction[j] and last_direction[j] and direction[j]!=last_direction[j]:
@@ -102,7 +104,7 @@ def run(shape="rectangle", samples=120, duration_scale=1.0, seed=42, output=Path
                 ramp=previous[j]+alpha*delta[j]
                 lost=math.radians(missed_cumulative[j]*MOTOR_STEP_DEG)*np.sign(target[j]-targets[0][j] or 1.0)
                 drift=math.radians(DRIFT_DEG_PER_MIN[j])*elapsed_min
-                data.ctrl[aid]=ramp+backlash_state[j]+lost+drift
+                data.ctrl[aid]=ramp+backlash_state[j]+lost+drift+repeatability_offsets[j]
             mujoco.mj_step(model,data)
         q=np.array([data.qpos[a] for a in qadr])
         qd=np.array([data.qvel[a] for a in dofadr])
@@ -139,6 +141,7 @@ def run(shape="rectangle", samples=120, duration_scale=1.0, seed=42, output=Path
         "engine":"MuJoCo","scene":str(SCENE.relative_to(ROOT)),
         "shape":shape,"samples":len(rows),"simulation_time_s":data.time,
         "timestep_s":float(model.opt.timestep),"encoder_counts_per_rev":CPR,
+        "repeatability_noise_sigma_deg":NOISE_SIGMA_DEG,
         "assumptions_not_hardware_measurements":{
             "backlash_deg":BACKLASH_DEG,"drift_deg_per_min":DRIFT_DEG_PER_MIN,
             "encoder_noise_sigma_deg":NOISE_SIGMA_DEG,
