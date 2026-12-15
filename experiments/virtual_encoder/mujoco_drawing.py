@@ -11,7 +11,7 @@ import mujoco
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-SCENE = ROOT / "scene.xml"
+SCENE = Path(__file__).resolve().parent / "scene_mujoco.xml"
 LINKS = (0.120, 0.100, 0.060)
 CPR = 4096
 BACKLASH_DEG = (1.0, 1.2, 1.5)
