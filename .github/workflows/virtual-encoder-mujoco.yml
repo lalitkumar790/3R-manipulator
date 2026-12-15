@@ -14,22 +14,26 @@ permissions:
 jobs:
   simulation:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install simulation dependencies
-        run: python -m pip install --upgrade pip mujoco numpy
+        run: python -m pip install --upgrade pip mujoco numpy matplotlib
       - name: Run unit and MuJoCo scene tests
         run: python -m unittest discover -s experiments/virtual_encoder -p "test_*.py" -v
-      - name: Run drawing trajectories
+      - name: Run ten stochastic repetitions per drawing
         run: |
-          python experiments/virtual_encoder/mujoco_drawing.py --shape rectangle --samples 120 --out artifacts
-          python experiments/virtual_encoder/mujoco_drawing.py --shape circle --samples 160 --out artifacts
-          python experiments/virtual_encoder/mujoco_drawing.py --shape triangle --samples 120 --out artifacts
-      - name: Upload simulation results
+          for seed in $(seq 42 51); do
+            for shape in rectangle circle triangle; do
+              python experiments/virtual_encoder/mujoco_drawing.py --shape "$shape" --samples 120 --seed "$seed" --out "artifacts/seed-$seed"
+            done
+          done
+      - name: Aggregate repeatability and generate figures
+        run: python experiments/virtual_encoder/aggregate_mujoco_runs.py --root artifacts --out artifacts/final
+      - name: Upload simulation results and figures
         uses: actions/upload-artifact@v4
         with:
           name: 3r-mujoco-encoder-results
