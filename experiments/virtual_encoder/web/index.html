@@ -20,6 +20,17 @@
 </section><section class="panel">
 <h3>Ideal path vs encoder-estimated pen path</h3><div class="plots"><div><b>XY trajectory</b><canvas id="trajectory" width="600" height="340"></canvas></div><div><b>Joint-space tracking error</b><canvas id="joint" width="600" height="340"></canvas></div></div>
 <div class="metrics" id="metrics"></div><h3>Numerical results</h3><div id="table" class="muted">Run the experiment to calculate results.</div>
+</section>
+<section class="panel" style="grid-column:1/-1">
+<h3>MuJoCo dynamics experiment</h3>
+<p>This repository branch now includes a separate Python MuJoCo runner using an isolated scene. It integrates joint inertia, gravity, actuator force limits, joint damping, contact geometry and friction, and compares the simulated pen-tip site with ideal DH and virtual encoder forward kinematics.</p>
+<p><b>Run locally from the repository root:</b></p>
+<pre style="white-space:pre-wrap;background:#f4f6fa;padding:12px;border-radius:8px">python -m pip install mujoco numpy
+python experiments/virtual_encoder/mujoco_drawing.py --shape rectangle
+python experiments/virtual_encoder/mujoco_drawing.py --shape circle
+python experiments/virtual_encoder/mujoco_drawing.py --shape triangle</pre>
+<p><b>Source:</b> <a href="https://github.com/lalitkumar790/3R-manipulator/tree/research/virtual-encoder-simulation/experiments/virtual_encoder">MuJoCo experiment, isolated scene, tests and documentation</a>.</p>
+<p class="note"><b>Scope:</b> This web page runs the browser kinematic/stochastic preview. MuJoCo itself runs in the local Python experiment above; the browser does not execute MuJoCo. Inertias, actuator limits, friction and drivetrain disturbances are provisional assumptions, not calibrated hardware measurements.</p>
 </section></div>
 <script>
 const L=[120,100,60],rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
