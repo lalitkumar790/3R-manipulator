@@ -1,7 +1,7 @@
 # MuJoCo drawing + virtual encoder experiment
 
-This experiment extends the isolated encoder study by driving the repository's
-existing provisional `scene.xml` with time-stepped MuJoCo dynamics. It does not
+This experiment extends the isolated encoder study by driving an isolated copy of the repository's
+provisional `scene.xml` (`scene_mujoco.xml`) with time-stepped MuJoCo dynamics. It does not
 change the original simulator or firmware.
 
 ## Run
