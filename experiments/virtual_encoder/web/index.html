@@ -30,6 +30,12 @@ python experiments/virtual_encoder/mujoco_drawing.py --shape rectangle
 python experiments/virtual_encoder/mujoco_drawing.py --shape circle
 python experiments/virtual_encoder/mujoco_drawing.py --shape triangle</pre>
 <p><b>Source:</b> <a href="https://github.com/lalitkumar790/3R-manipulator/tree/research/virtual-encoder-simulation/experiments/virtual_encoder">MuJoCo experiment, isolated scene, tests and documentation</a>.</p>
+<h3>Executed MuJoCo results — 10 repetitions per shape</h3>
+<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th align="left">Path</th><th>Pen-tip RMSE</th><th>P95</th><th>Max</th><th>Repeatability σ</th></tr>
+<tr><td>Rectangle</td><td>6.176 mm</td><td>10.111 mm</td><td>11.807 mm</td><td>0.525 mm</td></tr>
+<tr><td>Circle</td><td>5.662 mm</td><td>6.833 mm</td><td>30.508 mm</td><td>0.447 mm</td></tr>
+<tr><td>Triangle</td><td>5.713 mm</td><td>7.463 mm</td><td>21.308 mm</td><td>0.487 mm</td></tr></table>
+<p><a href="https://github.com/lalitkumar790/3R-manipulator/actions/runs/49499688774">Download ten-run CSV, JSON and PNG artifacts</a> · <a href="https://github.com/lalitkumar790/3R-manipulator/blob/research/virtual-encoder-simulation/experiments/virtual_encoder/MUJOCO_RESULTS.md">Read full results and interpretation</a>.</p>
 <p class="note"><b>Scope:</b> This web page runs the browser kinematic/stochastic preview. MuJoCo itself runs in the local Python experiment above; the browser does not execute MuJoCo. Inertias, actuator limits, friction and drivetrain disturbances are provisional assumptions, not calibrated hardware measurements.</p>
 </section></div>
 <script>
