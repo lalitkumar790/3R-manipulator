@@ -13,8 +13,10 @@ quantization, backlash, missed steps, slow bias drift, and repeatability noise,
 and compares the ideal, simulated actual, and encoder-reported end-effector
 positions.
 
-It is not a MuJoCo physics simulation and does not claim that the assumptions
-match the real robot.
+The original encoder-only script remains a standalone kinematic/drivetrain
+study. A separate MuJoCo extension is now provided in `mujoco_drawing.py`
+with its own `scene_mujoco.xml`; see `MUJOCO_EXPERIMENT.md`. Neither model
+claims that the assumed disturbances match the real robot.
 
 ## Geometry
 
@@ -106,7 +108,7 @@ The default target pose does not command 1000 steps on every joint; its
 missed-step count is generated from the actual number of steps needed for
 that pose. The 1000-step calculation is a separate illustrative stress case.
 
-## Run
+## Run: encoder-only baseline
 
 Requires Python 3.10+; standard library only.
 
@@ -155,3 +157,22 @@ measurements against the simulation distributions.
 The source code and tests are committed on the isolated branch. Unless the
 program has actually been run in a Python environment, no generated
 Monte-Carlo result CSV/JSON should be described as an executed result.
+
+
+## MuJoCo dynamics extension
+
+Install the additional dependencies and run the separate drawing experiment:
+
+```bash
+python -m pip install mujoco numpy
+python experiments/virtual_encoder/mujoco_drawing.py --shape rectangle
+python experiments/virtual_encoder/mujoco_drawing.py --shape circle
+python experiments/virtual_encoder/mujoco_drawing.py --shape triangle
+```
+
+The MuJoCo extension uses an isolated scene file and logs the simulated pen-tip
+site, joint positions/velocities, virtual encoder estimates and contact count.
+It is dynamics-enabled, but the scene inertias, actuator force limits, damping,
+friction and stochastic drivetrain effects remain provisional assumptions.
+See [MUJOCO_EXPERIMENT.md](MUJOCO_EXPERIMENT.md) for model scope and
+interpretation restrictions.
